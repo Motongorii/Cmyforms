@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unit Registration Form</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <nav>
+      <ul class="menu">
+        <li class="menu-item">
+          File
+          <ul class="submenu">
+            <li><a href="#">New</a></li>
+            <li><a href="#">Open</a></li>
+            <li><a href="#">Save</a></li>
+            <li><a href="#">Print</a></li>
+            <li><a href="#">Close</a></li>
+          </ul>
+        </li>
+        <li class="menu-item">
+          Edit
+          <ul class="submenu">
+            <li><a href="#">Copy</a></li>
+            <li><a href="#">Cut</a></li>
+            <li><a href="#">Paste</a></li>
+          </ul>
+        </li>
+        <li class="menu-item">
+          Format
+          <ul class="submenu">
+            <li><a href="#">Bold</a></li>
+            <li><a href="#">Italic</a></li>
+            <li><a href="#">Underline</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Register Student</h1>
+    <form class="student-form" id="studentForm" onsubmit="return handleStudentSubmit()">
+      <div class="field-row">
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" name="studentName" required />
+      </div>
+
+      <div class="field-row">
+        <label for="admissionNumber">Admission Number</label>
+        <input type="text" id="admissionNumber" name="admissionNumber" required />
+      </div>
+
+      <div class="field-row">
+        <label for="school">School</label>
+        <input type="text" id="school" name="school" required />
+      </div>
+
+      <div class="field-row">
+        <label for="yearOfStudy">Year of Study</label>
+        <select id="yearOfStudy" name="yearOfStudy" required>
+          <option value="">Select year</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Register Student</button>
+        <button type="reset" class="secondary">Reset</button>
+      </div>
+    </form>
+
+    <section id="studentResult" class="result-box" aria-live="polite"></section>
+
+    <h1>Register Unit</h1>
+    <form class="unit-form" id="unitForm" onsubmit="return handleSubmit()">
+      <div class="field-row">
+        <label for="unitName">Unit Name</label>
+        <input type="text" id="unitName" name="unitName" required />
+      </div>
+
+      <div class="field-row">
+        <label for="unitCode">Unit Code</label>
+        <input type="text" id="unitCode" name="unitCode" required />
+      </div>
+
+      <div class="field-row">
+        <label for="lecturer">Lecturer</label>
+        <input type="text" id="lecturer" name="lecturer" required />
+      </div>
+
+      <div class="field-row">
+        <label for="semester">Semester</label>
+        <select id="semester" name="semester" required>
+          <option value="">Select semester</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+        </select>
+      </div>
+
+      <div class="field-row checkbox-row">
+        <label for="active">
+          <input type="checkbox" id="active" name="active" />
+          Active Unit
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Register Unit</button>
+        <button type="reset" class="secondary">Reset</button>
+      </div>
+    </form>
+
+    <section id="result" class="result-box" aria-live="polite"></section>
+  </main>
+
+  <script>
+    function handleStudentSubmit() {
+      const form = document.getElementById('studentForm');
+      const data = {
+        studentName: form.studentName.value.trim(),
+        admissionNumber: form.admissionNumber.value.trim(),
+        school: form.school.value.trim(),
+        yearOfStudy: form.yearOfStudy.value
+      };
+
+      if (!data.studentName || !data.admissionNumber || !data.school || !data.yearOfStudy) {
+        alert('Please complete all student fields.');
+        return false;
+      }
+
+      document.getElementById('studentResult').innerHTML = `
+        <h2>Student registered successfully</h2>
+        <ul>
+          <li><strong>Student Name:</strong> ${data.studentName}</li>
+          <li><strong>Admission Number:</strong> ${data.admissionNumber}</li>
+          <li><strong>School:</strong> ${data.school}</li>
+          <li><strong>Year of Study:</strong> ${data.yearOfStudy}</li>
+        </ul>
+      `;
+      form.reset();
+      return false;
+    }
+
+    function handleSubmit() {
+      const form = document.getElementById('unitForm');
+      const data = {
+        unitName: form.unitName.value.trim(),
+        unitCode: form.unitCode.value.trim(),
+        lecturer: form.lecturer.value.trim(),
+        semester: form.semester.value,
+        active: form.active.checked
+      };
+
+      if (!data.unitName || !data.unitCode || !data.lecturer || !data.semester) {
+        alert('Please complete all unit fields.');
+        return false;
+      }
+
+      document.getElementById('result').innerHTML = `
+        <h2>Unit registered successfully</h2>
+        <ul>
+          <li><strong>Unit Name:</strong> ${data.unitName}</li>
+          <li><strong>Unit Code:</strong> ${data.unitCode}</li>
+          <li><strong>Lecturer:</strong> ${data.lecturer}</li>
+          <li><strong>Semester:</strong> ${data.semester}</li>
+          <li><strong>Status:</strong> ${data.active ? 'Active' : 'Inactive'}</li>
+        </ul>
+      `;
+      form.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
