@@ -41,45 +41,6 @@
   </header>
 
   <main class="container">
-    <h1>Register Student</h1>
-    <form class="student-form" id="studentForm" onsubmit="return handleStudentSubmit()">
-      <div class="field-grid">
-        <div class="field-row">
-          <label for="studentName">Student Name</label>
-          <input type="text" id="studentName" name="studentName" required />
-        </div>
-
-        <div class="field-row">
-          <label for="admissionNumber">Admission Number</label>
-          <input type="text" id="admissionNumber" name="admissionNumber" required />
-        </div>
-
-        <div class="field-row">
-          <label for="school">School</label>
-          <input type="text" id="school" name="school" required />
-        </div>
-
-        <div class="field-row">
-          <label for="yearOfStudy">Year of Study</label>
-          <select id="yearOfStudy" name="yearOfStudy" required>
-            <option value="">Select year</option>
-            <option>1</option>
-            <option>2</option>
-            <option>3</option>
-            <option>4</option>
-            <option>5</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="actions">
-        <button type="submit">Register Student</button>
-        <button type="reset" class="secondary">Reset</button>
-      </div>
-    </form>
-
-    <section id="studentResult" class="result-box" aria-live="polite"></section>
-
     <h1>Register Unit</h1>
     <form class="unit-form" id="unitForm" onsubmit="return handleSubmit()">
       <div class="field-row">
@@ -125,33 +86,6 @@
   </main>
 
   <script>
-    function handleStudentSubmit() {
-      const form = document.getElementById('studentForm');
-      const data = {
-        studentName: form.studentName.value.trim(),
-        admissionNumber: form.admissionNumber.value.trim(),
-        school: form.school.value.trim(),
-        yearOfStudy: form.yearOfStudy.value
-      };
-
-      if (!data.studentName || !data.admissionNumber || !data.school || !data.yearOfStudy) {
-        alert('Please complete all student fields.');
-        return false;
-      }
-
-      document.getElementById('studentResult').innerHTML = `
-        <h2>Student registered successfully</h2>
-        <ul>
-          <li><strong>Student Name:</strong> ${data.studentName}</li>
-          <li><strong>Admission Number:</strong> ${data.admissionNumber}</li>
-          <li><strong>School:</strong> ${data.school}</li>
-          <li><strong>Year of Study:</strong> ${data.yearOfStudy}</li>
-        </ul>
-      `;
-      form.reset();
-      return false;
-    }
-
     function handleSubmit() {
       const form = document.getElementById('unitForm');
       const data = {

@@ -71,16 +71,9 @@ h1 {
   margin-bottom: 1rem;
   color: #006400;
 }
-.field-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-.student-form .field-row,
 .unit-form .field-row {
   margin-bottom: 0.95rem;
 }
-.student-form label,
 .unit-form label {
   display: block;
   font-weight: 600;
