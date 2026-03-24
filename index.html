@@ -43,31 +43,33 @@
   <main class="container">
     <h1>Register Student</h1>
     <form class="student-form" id="studentForm" onsubmit="return handleStudentSubmit()">
-      <div class="field-row">
-        <label for="studentName">Student Name</label>
-        <input type="text" id="studentName" name="studentName" required />
-      </div>
+      <div class="field-grid">
+        <div class="field-row">
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" name="studentName" required />
+        </div>
 
-      <div class="field-row">
-        <label for="admissionNumber">Admission Number</label>
-        <input type="text" id="admissionNumber" name="admissionNumber" required />
-      </div>
+        <div class="field-row">
+          <label for="admissionNumber">Admission Number</label>
+          <input type="text" id="admissionNumber" name="admissionNumber" required />
+        </div>
 
-      <div class="field-row">
-        <label for="school">School</label>
-        <input type="text" id="school" name="school" required />
-      </div>
+        <div class="field-row">
+          <label for="school">School</label>
+          <input type="text" id="school" name="school" required />
+        </div>
 
-      <div class="field-row">
-        <label for="yearOfStudy">Year of Study</label>
-        <select id="yearOfStudy" name="yearOfStudy" required>
-          <option value="">Select year</option>
-          <option>1</option>
-          <option>2</option>
-          <option>3</option>
-          <option>4</option>
-          <option>5</option>
-        </select>
+        <div class="field-row">
+          <label for="yearOfStudy">Year of Study</label>
+          <select id="yearOfStudy" name="yearOfStudy" required>
+            <option value="">Select year</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+          </select>
+        </div>
       </div>
 
       <div class="actions">
